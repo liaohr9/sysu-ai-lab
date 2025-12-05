@@ -1,0 +1,637 @@
+manhattan
+
+Running tests...
+Running tests...1
+Test case 1:
+Testing with pq_len = 100
+test 1 (pq_len=100) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=100) Total steps: 22
+test 1 (pq_len=100) Time cost: 0.04697227478027344
+----------------------------------------
+Testing with pq_len = 500
+test 1 (pq_len=500) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=500) Total steps: 22
+test 1 (pq_len=500) Time cost: 0.06796932220458984
+----------------------------------------
+Testing with pq_len = 1000
+test 1 (pq_len=1000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=1000) Total steps: 22
+test 1 (pq_len=1000) Time cost: 0.08884024620056152
+----------------------------------------
+Testing with pq_len = 2000
+test 1 (pq_len=2000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=2000) Total steps: 22
+test 1 (pq_len=2000) Time cost: 0.10912966728210449
+----------------------------------------
+Testing with pq_len = 4000
+test 1 (pq_len=4000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=4000) Total steps: 22
+test 1 (pq_len=4000) Time cost: 0.13002657890319824
+----------------------------------------
+Testing with pq_len = 8000
+test 1 (pq_len=8000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=8000) Total steps: 22
+test 1 (pq_len=8000) Time cost: 0.14989781379699707
+----------------------------------------
+Testing with pq_len = 10000
+test 1 (pq_len=10000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=10000) Total steps: 22
+test 1 (pq_len=10000) Time cost: 0.17064189910888672
+----------------------------------------
+Testing with pq_len = 20000
+test 1 (pq_len=20000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=20000) Total steps: 22
+test 1 (pq_len=20000) Time cost: 0.1910543441772461
+----------------------------------------
+Testing with pq_len = 50000
+test 1 (pq_len=50000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=50000) Total steps: 22
+test 1 (pq_len=50000) Time cost: 0.21847915649414062
+----------------------------------------
+Running tests...2
+Test case 2:
+Testing with pq_len = 100
+test 2 (pq_len=100) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=100) Total steps: 15
+test 2 (pq_len=100) Time cost: 0.005107879638671875
+----------------------------------------
+Testing with pq_len = 500
+test 2 (pq_len=500) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=500) Total steps: 15
+test 2 (pq_len=500) Time cost: 0.010168790817260742
+----------------------------------------
+Testing with pq_len = 1000
+test 2 (pq_len=1000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=1000) Total steps: 15
+test 2 (pq_len=1000) Time cost: 0.012738227844238281
+----------------------------------------
+Testing with pq_len = 2000
+test 2 (pq_len=2000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=2000) Total steps: 15
+test 2 (pq_len=2000) Time cost: 0.015329599380493164
+----------------------------------------
+Testing with pq_len = 4000
+test 2 (pq_len=4000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=4000) Total steps: 15
+test 2 (pq_len=4000) Time cost: 0.02081584930419922
+----------------------------------------
+Testing with pq_len = 8000
+test 2 (pq_len=8000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=8000) Total steps: 15
+test 2 (pq_len=8000) Time cost: 0.02081584930419922
+----------------------------------------
+Testing with pq_len = 10000
+test 2 (pq_len=10000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=10000) Total steps: 15
+test 2 (pq_len=10000) Time cost: 0.02607583999633789
+----------------------------------------
+Testing with pq_len = 20000
+test 2 (pq_len=20000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=20000) Total steps: 15
+test 2 (pq_len=20000) Time cost: 0.03116297721862793
+----------------------------------------
+Testing with pq_len = 50000
+test 2 (pq_len=50000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=50000) Total steps: 15
+test 2 (pq_len=50000) Time cost: 0.03621816635131836
+----------------------------------------
+Running tests...3
+Test case 3:
+Testing with pq_len = 100
+Running tests...4
+Test case 4:
+Testing with pq_len = 100
+Running tests...5
+Test case 5:
+Testing with pq_len = 100
+Running tests...6
+Test case 6:
+Testing with pq_len = 100
+test 4 (pq_len=100) Result path: ['r', 'u', 'l', 'l', 'l', 'd', 'r', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'r', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'u', 'l', 'u', 'l', 'd', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'u', 'r', 'd', 'r', 'd', 'd', 'l', 'u', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'l', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'd', 'r', 'd', 'r', 'u', 'u', 'l', 'l', 'l', 'd', 'r', 'r', 'r', 'd', 'l', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'd', 'r']
+test 4 (pq_len=100) Total steps: 98
+test 4 (pq_len=100) Time cost: 109.38406014442444
+----------------------------------------
+Testing with pq_len = 500
+test 5 (pq_len=100) Result path: ['l', 'l', 'u', 'r', 'u', 'u', 'r', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'u', 'r', 'd', 'l', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'r', 'r', 'd', 'd', 'l', 'u', 'l', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'l', 'd', 'r', 'u', 'u', 'l', 'd', 'l', 'd', 'r', 'r', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'd', 'r', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'd', 'r', 'r', 'u', 'u', 'u', 'l', 'd', 'd', 'd', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'r']
+test 5 (pq_len=100) Total steps: 109
+test 5 (pq_len=100) Time cost: 122.44114136695862
+----------------------------------------
+Testing with pq_len = 500
+test 6 (pq_len=100) Result path: ['d', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'r', 'r', 'r', 'd', 'l', 'u', 'u', 'l', 'd', 'd', 'r', 'd', 'r', 'u', 'l', 'u', 'r', 'd', 'l', 'd', 'l', 'u', 'u', 'r', 'u', 'r', 'd', 'l', 'd', 'd', 'l', 'l', 'u', 'r', 'u', 'l', 'd', 'r', 'd', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'u', 'r', 'd', 'l', 'u', 'u', 'u', 'l', 'l', 'd', 'r', 'r', 'u', 'l', 'd', 'r', 'd', 'r', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'r', 'u', 'u', 'l', 'l', 'd', 'r', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'l', 'd', 'r', 'r']
+test 6 (pq_len=100) Total steps: 104
+test 6 (pq_len=100) Time cost: 122.9925365447998
+----------------------------------------
+Testing with pq_len = 500
+test 3 (pq_len=100) Result path: ['l', 'd', 'd', 'l', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'l', 'u', 'l', 'd', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'd', 'r', 'u', 'r', 'u', 'u', 'l', 'l', 'l', 'd', 'r', 'r', 'r', 'd', 'd', 'l', 'u', 'r', 'u', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'u', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'd', 'd', 'd', 'r']
+test 3 (pq_len=100) Total steps: 119
+test 3 (pq_len=100) Time cost: 139.25738382339478
+----------------------------------------
+Testing with pq_len = 500
+test 3 (pq_len=500) Result path: ['l', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'd', 'r', 'u', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd', 'd', 'l', 'u', 'r', 'd', 'l', 'u', 'l', 'u', 'r', 'r', 'd', 'l', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'u', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'd', 'd', 'd']
+test 3 (pq_len=500) Total steps: 71
+test 3 (pq_len=500) Time cost: 1488.0906219482422
+----------------------------------------
+Testing with pq_len = 1000
+test 4 (pq_len=500) Result path: ['u', 'l', 'd', 'r', 'u', 'r', 'd', 'l', 'd', 'l', 'u', 'r', 'u', 'r', 'u', 'l', 'd', 'r', 'd', 'd', 'l', 'u', 'u', 'l', 'l', 'd', 'r', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'd', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'u', 'r', 'd', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'r', 'd', 'd', 'r']
+test 4 (pq_len=500) Total steps: 68
+test 4 (pq_len=500) Time cost: 1533.455635547638
+----------------------------------------
+Testing with pq_len = 1000
+test 5 (pq_len=500) Result path: ['r', 'u', 'l', 'd', 'l', 'l', 'u', 'r', 'u', 'u', 'r', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'd', 'r', 'u', 'l', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'u', 'u', 'l', 'd', 'd', 'r', 'r', 'u', 'l', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'r', 'u', 'l', 'd', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'd', 'd', 'r']
+test 5 (pq_len=500) Total steps: 85
+test 5 (pq_len=500) Time cost: 2014.2178149223328
+----------------------------------------
+Testing with pq_len = 1000
+test 6 (pq_len=500) Result path: ['d', 'd', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'l', 'l', 'd', 'd', 'd', 'r', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'd', 'r', 'r', 'u', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'u', 'r', 'u', 'l', 'd', 'l', 'u', 'r', 'r', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'l', 'd', 'r', 'r', 'u', 'l', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'd', 'r']
+test 6 (pq_len=500) Total steps: 98
+test 6 (pq_len=500) Time cost: 2464.2816779613495
+----------------------------------------
+Testing with pq_len = 1000
+test 3 (pq_len=1000) Result path: ['l', 'l', 'l', 'd', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'r', 'r', 'u', 'l', 'l', 'l', 'd', 'r', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'd']
+test 3 (pq_len=1000) Total steps: 61
+test 3 (pq_len=1000) Time cost: 5379.215994119644
+----------------------------------------
+Testing with pq_len = 2000
+test 4 (pq_len=1000) Result path: ['l', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'r', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'u', 'r', 'd', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'r', 'r', 'd', 'd']
+test 4 (pq_len=1000) Total steps: 64
+test 4 (pq_len=1000) Time cost: 6451.959778308868
+----------------------------------------
+Testing with pq_len = 2000
+test 5 (pq_len=1000) Result path: ['l', 'l', 'u', 'r', 'u', 'u', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'r', 'r', 'u', 'l', 'l', 'd', 'r', 'd', 'r', 'd', 'l', 'u', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'u', 'u', 'l', 'd', 'd', 'r', 'r', 'u', 'l', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'd', 'r']
+test 5 (pq_len=1000) Total steps: 67
+test 5 (pq_len=1000) Time cost: 6818.640048503876
+----------------------------------------
+Testing with pq_len = 2000
+test 6 (pq_len=1000) Result path: ['d', 'd', 'r', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'l', 'u', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'r', 'u', 'l', 'l', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'r']
+test 6 (pq_len=1000) Total steps: 72
+test 6 (pq_len=1000) Time cost: 8222.704372406006
+----------------------------------------
+Testing with pq_len = 2000
+test 3 (pq_len=2000) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'd', 'd', 'r', 'u', 'r', 'u', 'l', 'u', 'r', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'r', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'l', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'l', 'd', 'r', 'r', 'r']
+test 3 (pq_len=2000) Total steps: 59
+test 3 (pq_len=2000) Time cost: 19876.158363580704
+----------------------------------------
+Testing with pq_len = 4000
+test 4 (pq_len=2000) Result path: ['d', 'l', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'l', 'd', 'r', 'u', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'd', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'd']
+test 4 (pq_len=2000) Total steps: 56
+test 4 (pq_len=2000) Time cost: 20136.53782105446
+----------------------------------------
+Testing with pq_len = 4000
+test 5 (pq_len=2000) Result path: ['r', 'u', 'l', 'd', 'l', 'l', 'u', 'r', 'u', 'u', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'r', 'r', 'u', 'l', 'l', 'd', 'd', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'd', 'r', 'r', 'u', 'l', 'l', 'd', 'r', 'u', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'd', 'l', 'u', 'l', 'l', 'd', 'r', 'r', 'u', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'r', 'd', 'r']
+test 5 (pq_len=2000) Total steps: 67
+test 5 (pq_len=2000) Time cost: 25006.238159418106
+----------------------------------------
+Testing with pq_len = 4000
+test 6 (pq_len=2000) Result path: ['d', 'd', 'r', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'u', 'l', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'l', 'u', 'r', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'r']
+test 6 (pq_len=2000) Total steps: 70
+test 6 (pq_len=2000) Time cost: 27025.589889764786
+----------------------------------------
+
+
+euclidean
+(data) PS C:\Users\19912\Desktop\搜索\code> python .\test.py
+Running tests...
+Running tests...1
+Test case 1:
+Testing with pq_len = 100
+test 1 (pq_len=100) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=100) Total steps: 22
+test 1 (pq_len=100) Time cost: 0.005323886871337891
+----------------------------------------
+Testing with pq_len = 500
+test 1 (pq_len=500) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=500) Total steps: 22
+test 1 (pq_len=500) Time cost: 0.02098679542541504
+----------------------------------------
+Testing with pq_len = 1000
+test 1 (pq_len=1000) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=1000) Total steps: 22
+test 1 (pq_len=1000) Time cost: 0.026247501373291016
+----------------------------------------
+Testing with pq_len = 2000
+test 1 (pq_len=2000) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=2000) Total steps: 22
+test 1 (pq_len=2000) Time cost: 0.04041171073913574
+----------------------------------------
+Testing with pq_len = 4000
+test 1 (pq_len=4000) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=4000) Total steps: 22
+test 1 (pq_len=4000) Time cost: 0.04893040657043457
+----------------------------------------
+Testing with pq_len = 8000
+test 1 (pq_len=8000) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=8000) Total steps: 22
+test 1 (pq_len=8000) Time cost: 0.0570683479309082
+----------------------------------------
+Testing with pq_len = 10000
+test 1 (pq_len=10000) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=10000) Total steps: 22
+test 1 (pq_len=10000) Time cost: 0.06755757331848145
+----------------------------------------
+Testing with pq_len = 20000
+test 1 (pq_len=20000) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=20000) Total steps: 22
+test 1 (pq_len=20000) Time cost: 0.07768034934997559
+----------------------------------------
+Testing with pq_len = 50000
+test 1 (pq_len=50000) Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=50000) Total steps: 22
+test 1 (pq_len=50000) Time cost: 0.08491086959838867
+----------------------------------------
+Running tests...2
+Test case 2:
+Testing with pq_len = 100
+test 2 (pq_len=100) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=100) Total steps: 15
+test 2 (pq_len=100) Time cost: 0.008472442626953125
+----------------------------------------
+Testing with pq_len = 500
+test 2 (pq_len=500) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=500) Total steps: 15
+test 2 (pq_len=500) Time cost: 0.011471271514892578
+----------------------------------------
+Testing with pq_len = 1000
+test 2 (pq_len=1000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=1000) Total steps: 15
+test 2 (pq_len=1000) Time cost: 0.015488147735595703
+----------------------------------------
+Testing with pq_len = 2000
+test 2 (pq_len=2000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=2000) Total steps: 15
+test 2 (pq_len=2000) Time cost: 0.018482446670532227
+----------------------------------------
+Testing with pq_len = 4000
+test 2 (pq_len=4000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=4000) Total steps: 15
+test 2 (pq_len=4000) Time cost: 0.01927495002746582
+----------------------------------------
+Testing with pq_len = 8000
+test 2 (pq_len=8000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=8000) Total steps: 15
+test 2 (pq_len=8000) Time cost: 0.026209115982055664
+----------------------------------------
+Testing with pq_len = 10000
+test 2 (pq_len=10000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=10000) Total steps: 15
+test 2 (pq_len=10000) Time cost: 0.029217004776000977
+----------------------------------------
+Testing with pq_len = 20000
+test 2 (pq_len=20000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=20000) Total steps: 15
+test 2 (pq_len=20000) Time cost: 0.030216693878173828
+----------------------------------------
+Testing with pq_len = 50000
+test 2 (pq_len=50000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=50000) Total steps: 15
+test 2 (pq_len=50000) Time cost: 0.035485029220581055
+----------------------------------------
+Running tests...3
+Test case 3:
+Testing with pq_len = 100
+Running tests...4
+Test case 4:
+Testing with pq_len = 100
+Running tests...5
+Test case 5:
+Testing with pq_len = 100
+Running tests...6
+Test case 6:
+Testing with pq_len = 100
+test 6 (pq_len=100) Result path: ['d', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'l', 'd', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'r', 'r', 'r', 'u', 'l', 'u', 'u', 'l', 'd', 'd', 'r', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'u', 'l', 'd', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'r']
+test 6 (pq_len=100) Total steps: 84
+test 6 (pq_len=100) Time cost: 22.26543664932251
+----------------------------------------
+Testing with pq_len = 500
+test 5 (pq_len=100) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'r', 'u', 'u', 'l', 'l', 'l', 'd', 'r', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'u', 'u', 'r', 'u', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'u', 'l', 'd', 'd', 'l', 'd', 'r', 'r', 'r']
+test 5 (pq_len=100) Total steps: 71
+test 5 (pq_len=100) Time cost: 26.81636643409729
+----------------------------------------
+Testing with pq_len = 500
+test 4 (pq_len=100) Result path: ['r', 'u', 'u', 'l', 'd', 'l', 'd', 'r', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'r', 'd', 'l', 'u', 'l', 'l', 'u', 'u', 'r', 'd', 'r', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'u', 'r', 'r', 'u', 'r', 'd', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'l', 'l', 'd', 'r', 'r', 'r', 'u', 'l', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'r', 'u', 'r', 'u', 'l', 'l', 'd', 'd', 'r', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'r']
+test 4 (pq_len=100) Total steps: 106
+test 4 (pq_len=100) Time cost: 84.6239218711853
+----------------------------------------
+Testing with pq_len = 500
+test 3 (pq_len=100) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'u', 'r', 'd', 'l', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'r', 'd', 'd', 'l', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'r', 'r', 'u', 'l', 'u', 'u', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'u', 'l', 'u', 'r', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'u', 'u', 'u', 'r', 'r', 'd', 'd', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'r', 'd', 'l', 'u', 'r', 'd', 'l', 'u', 'l', 'd', 'd', 'r', 'd', 'r', 'u', 'u', 'l', 'l', 'u', 'r', 'r', 'd', 'd', 'd']
+test 3 (pq_len=100) Total steps: 121
+test 3 (pq_len=100) Time cost: 91.6348090171814
+----------------------------------------
+Testing with pq_len = 500
+test 6 (pq_len=500) Result path: ['d', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'l', 'd', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'r', 'r', 'r', 'u', 'l', 'u', 'l', 'd', 'r', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'r', 'd', 'r']
+test 6 (pq_len=500) Total steps: 80
+test 6 (pq_len=500) Time cost: 626.988272190094
+----------------------------------------
+Testing with pq_len = 1000
+test 4 (pq_len=500) Result path: ['r', 'u', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'u', 'l', 'd', 'r', 'd', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'r', 'd', 'l', 'd', 'l', 'u', 'u', 'u', 'r', 'r', 'd', 'l', 'l', 'd', 'l', 'd', 'r', 'r', 'r']
+test 4 (pq_len=500) Total steps: 56
+test 4 (pq_len=500) Time cost: 642.8994245529175
+----------------------------------------
+Testing with pq_len = 1000
+test 5 (pq_len=500) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'u', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'r', 'u', 'l', 'd', 'l', 'l', 'd', 'r', 'd', 'r', 'r', 'u', 'l', 'd', 'l', 'u', 'r', 'u', 'l', 'l', 'd', 'd', 'r', 'u', 'u', 'u', 'r', 'd', 'r', 'd', 'd']
+test 5 (pq_len=500) Total steps: 63
+test 5 (pq_len=500) Time cost: 681.1605608463287
+----------------------------------------
+Testing with pq_len = 1000
+test 3 (pq_len=500) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'l', 'd', 'r', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'd', 'r', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'd']
+test 3 (pq_len=500) Total steps: 61
+test 3 (pq_len=500) Time cost: 1084.4363260269165
+----------------------------------------
+Testing with pq_len = 1000
+test 4 (pq_len=1000) Result path: ['r', 'u', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'l', 'l', 'd', 'l', 'u', 'u', 'r', 'u', 'l', 'd', 'r', 'd', 'l', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'u', 'u', 'r', 'd', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'r', 'd', 'l', 'l', 'd', 'r', 'd', 'r']
+test 4 (pq_len=1000) Total steps: 56
+test 4 (pq_len=1000) Time cost: 2107.295776128769
+----------------------------------------
+Testing with pq_len = 2000
+test 3 (pq_len=1000) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'd', 'r', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'l', 'd', 'r', 'r', 'u', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'r', 'd']
+test 3 (pq_len=1000) Total steps: 59
+test 3 (pq_len=1000) Time cost: 2464.442310333252
+----------------------------------------
+Testing with pq_len = 2000
+test 6 (pq_len=1000) Result path: ['d', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'l', 'd', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'r', 'r', 'r', 'u', 'l', 'u', 'l', 'd', 'r', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'r', 'd', 'r']
+test 6 (pq_len=1000) Total steps: 80
+test 6 (pq_len=1000) Time cost: 2547.303290605545
+----------------------------------------
+Testing with pq_len = 2000
+test 5 (pq_len=1000) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'd', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'l', 'u', 'l', 'd', 'r', 'u', 'r', 'd', 'r', 'd', 'd', 'l', 'u', 'l', 'l', 'd', 'r', 'r', 'r']
+test 5 (pq_len=1000) Total steps: 63
+test 5 (pq_len=1000) Time cost: 4713.81462430954
+----------------------------------------
+Testing with pq_len = 2000
+test 6 (pq_len=2000) Result path: ['d', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'd', 'l', 'u', 'l', 'd', 'd', 'r', 'u', 'l', 'u', 'r', 'd', 'r', 'r', 'u', 'l', 'u', 'l', 'd', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'd', 'r', 'u', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'r']
+test 6 (pq_len=2000) Total steps: 78
+test 6 (pq_len=2000) Time cost: 5502.665315628052
+----------------------------------------
+Testing with pq_len = 4000
+test 3 (pq_len=2000) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'd', 'r', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'l', 'd', 'r', 'r', 'u', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'r', 'd']
+test 3 (pq_len=2000) Total steps: 59
+test 3 (pq_len=2000) Time cost: 5731.738587141037
+----------------------------------------
+Testing with pq_len = 4000
+test 5 (pq_len=2000) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'd']
+test 5 (pq_len=2000) Total steps: 61
+test 5 (pq_len=2000) Time cost: 7723.185517072678
+----------------------------------------
+Testing with pq_len = 4000
+test 4 (pq_len=2000) Result path: ['r', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'r', 'r', 'r', 'u', 'l', 'l', 'd', 'd', 'r', 'u', 'l', 'd', 'r', 'u', 'r', 'd', 'l', 'u', 'u', 'u', 'l', 'd', 'l', 'd', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'r', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'r', 'd', 'l', 'd', 'd', 'r']
+test 4 (pq_len=2000) Total steps: 56
+test 4 (pq_len=2000) Time cost: 8405.681441783905
+----------------------------------------
+Testing with pq_len = 4000
+test 3 (pq_len=4000) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'd', 'r', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'l', 'd', 'r', 'r', 'u', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'r', 'd']
+test 3 (pq_len=4000) Total steps: 59
+test 3 (pq_len=4000) Time cost: 10102.557875156403
+----------------------------------------
+Testing with pq_len = 8000
+test 5 (pq_len=4000) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'd']
+test 5 (pq_len=4000) Total steps: 61
+test 5 (pq_len=4000) Time cost: 12599.206903934479
+----------------------------------------
+Testing with pq_len = 8000
+test 3 (pq_len=8000) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'l', 'd', 'r', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'l', 'd', 'l', 'd', 'r', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'd']
+test 3 (pq_len=8000) Total steps: 61
+test 3 (pq_len=8000) Time cost: 13937.515529870987
+----------------------------------------
+Testing with pq_len = 10000
+test 5 (pq_len=8000) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'd']
+test 5 (pq_len=8000) Total steps: 61
+test 5 (pq_len=8000) Time cost: 15852.579021930695
+----------------------------------------
+Testing with pq_len = 10000
+test 5 (pq_len=10000) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'd']
+test 5 (pq_len=10000) Total steps: 61
+test 5 (pq_len=10000) Time cost: 16992.52507710457
+----------------------------------------
+Testing with pq_len = 20000
+test 5 (pq_len=20000) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'd']
+test 5 (pq_len=20000) Total steps: 61
+test 5 (pq_len=20000) Time cost: 16999.25052499771
+----------------------------------------
+Testing with pq_len = 50000
+test 5 (pq_len=50000) Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'd']
+test 5 (pq_len=50000) Total steps: 61
+test 5 (pq_len=50000) Time cost: 17006.090470790863
+----------------------------------------
+test 4 (pq_len=4000) Result path: ['r', 'u', 'u', 'l', 'd', 'l', 'l', 'd', 'r', 'r', 'r', 'u', 'l', 'l', 'd', 'd', 'r', 'u', 'l', 'd', 'r', 'u', 'r', 'd', 'l', 'u', 'u', 'u', 'l', 'd', 'l', 'd', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'r', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'r', 'd', 'l', 'd', 'd', 'r']
+test 4 (pq_len=4000) Total steps: 56
+test 4 (pq_len=4000) Time cost: 20106.438309669495
+----------------------------------------
+Testing with pq_len = 8000
+test 6 (pq_len=4000) Result path: ['d', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'l', 'l', 'd', 'r', 'u', 'r', 'd', 'l', 'u', 'u', 'u', 'l', 'd', 'd', 'l', 'd', 'r', 'r', 'u', 'u', 'l', 'u', 'l', 'd', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'u', 'r', 'r', 'd', 'd', 'd', 'l', 'u', 'r', 'u', 'l', 'l', 'd', 'd', 'r', 'r']
+test 6 (pq_len=4000) Total steps: 74
+test 6 (pq_len=4000) Time cost: 23876.735449790955
+----------------------------------------
+Testing with pq_len = 8000
+test 3 (pq_len=10000) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'r', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'l', 'd', 'l', 'd', 'r', 'r', 'r', 'u', 'u', 'l', 'd', 'l', 'l', 'u', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'r', 'u', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'r', 'd']
+test 3 (pq_len=10000) Total steps: 63
+test 3 (pq_len=10000) Time cost: 32389.86849951744
+----------------------------------------
+Testing with pq_len = 20000
+test 3 (pq_len=20000) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'd', 'r', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'l', 'd', 'r', 'r', 'u', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'r', 'd']
+test 3 (pq_len=20000) Total steps: 59
+test 3 (pq_len=20000) Time cost: 32394.797238349915
+----------------------------------------
+Testing with pq_len = 50000
+test 3 (pq_len=50000) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'd', 'r', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'l', 'd', 'r', 'r', 'u', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'r', 'd']
+test 3 (pq_len=50000) Total steps: 59
+test 3 (pq_len=50000) Time cost: 32399.699208498
+----------------------------------------
+test 4 (pq_len=8000) Result path: ['r', 'u', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'd', 'l', 'l', 'u', 'r', 'u', 'l', 'd', 'r', 'd', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'r', 'd', 'l', 'd', 'l', 'u', 'l', 'd', 'r', 'r', 'r']
+test 4 (pq_len=8000) Total steps: 56
+test 4 (pq_len=8000) Time cost: 34754.1385614872
+----------------------------------------
+Testing with pq_len = 10000
+
+
+man_lin_with_step
+Running tests...
+Running tests...1
+Test case 1:
+Testing with pq_len = 100
+test 1 (pq_len=100) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=100) Total steps: 22
+test 1 (pq_len=100) Time cost: 0.020050764083862305
+----------------------------------------
+Testing with pq_len = 500
+test 1 (pq_len=500) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=500) Total steps: 22
+test 1 (pq_len=500) Time cost: 0.037847280502319336
+----------------------------------------
+Testing with pq_len = 1000
+test 1 (pq_len=1000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=1000) Total steps: 22
+test 1 (pq_len=1000) Time cost: 0.05263972282409668
+----------------------------------------
+Testing with pq_len = 2000
+test 1 (pq_len=2000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=2000) Total steps: 22
+test 1 (pq_len=2000) Time cost: 0.0661768913269043
+----------------------------------------
+Testing with pq_len = 4000
+test 1 (pq_len=4000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=4000) Total steps: 22
+test 1 (pq_len=4000) Time cost: 0.0888969898223877
+----------------------------------------
+Testing with pq_len = 8000
+test 1 (pq_len=8000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=8000) Total steps: 22
+test 1 (pq_len=8000) Time cost: 0.10758852958679199
+----------------------------------------
+Testing with pq_len = 10000
+test 1 (pq_len=10000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=10000) Total steps: 22
+test 1 (pq_len=10000) Time cost: 0.12698793411254883
+----------------------------------------
+Testing with pq_len = 20000
+test 1 (pq_len=20000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=20000) Total steps: 22
+test 1 (pq_len=20000) Time cost: 0.1431283950805664
+----------------------------------------
+Testing with pq_len = 50000
+test 1 (pq_len=50000) Result path: ['l', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+test 1 (pq_len=50000) Total steps: 22
+test 1 (pq_len=50000) Time cost: 0.16373586654663086
+----------------------------------------
+Running tests...2
+Test case 2:
+Testing with pq_len = 100
+test 2 (pq_len=100) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=100) Total steps: 15
+test 2 (pq_len=100) Time cost: 0.005474090576171875
+----------------------------------------
+Testing with pq_len = 500
+test 2 (pq_len=500) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=500) Total steps: 15
+test 2 (pq_len=500) Time cost: 0.010834932327270508
+----------------------------------------
+Testing with pq_len = 1000
+test 2 (pq_len=1000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=1000) Total steps: 15
+test 2 (pq_len=1000) Time cost: 0.01562190055847168
+----------------------------------------
+Testing with pq_len = 2000
+test 2 (pq_len=2000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=2000) Total steps: 15
+test 2 (pq_len=2000) Time cost: 0.020647048950195312
+----------------------------------------
+Testing with pq_len = 4000
+test 2 (pq_len=4000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=4000) Total steps: 15
+test 2 (pq_len=4000) Time cost: 0.025702714920043945
+----------------------------------------
+Testing with pq_len = 8000
+test 2 (pq_len=8000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=8000) Total steps: 15
+test 2 (pq_len=8000) Time cost: 0.030836820602416992
+----------------------------------------
+Testing with pq_len = 10000
+test 2 (pq_len=10000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=10000) Total steps: 15
+test 2 (pq_len=10000) Time cost: 0.03587746620178223
+----------------------------------------
+Testing with pq_len = 20000
+test 2 (pq_len=20000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=20000) Total steps: 15
+test 2 (pq_len=20000) Time cost: 0.041007280349731445
+----------------------------------------
+Testing with pq_len = 50000
+test 2 (pq_len=50000) Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+test 2 (pq_len=50000) Total steps: 15
+test 2 (pq_len=50000) Time cost: 0.04622912406921387
+----------------------------------------
+Running tests...3
+Test case 3:
+Testing with pq_len = 100
+Running tests...4
+Test case 4:
+Testing with pq_len = 100
+Running tests...5
+Test case 5:
+Testing with pq_len = 100
+Running tests...6
+Test case 6:
+Testing with pq_len = 100
+test 5 (pq_len=100) Result path: ['u', 'l', 'u', 'u', 'r', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'd', 'r', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'd', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'd']
+test 5 (pq_len=100) Total steps: 71
+test 5 (pq_len=100) Time cost: 78.63864731788635
+----------------------------------------
+Testing with pq_len = 500
+test 3 (pq_len=100) Result path: ['l', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'd', 'r', 'r', 'u', 'l', 'd', 'd', 'l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'l', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'r', 'u', 'l', 'u', 'r', 'd', 'd', 'd']
+test 3 (pq_len=100) Total steps: 77
+test 3 (pq_len=100) Time cost: 87.96059322357178
+----------------------------------------
+Testing with pq_len = 500
+test 6 (pq_len=100) Result path: ['d', 'd', 'r', 'r', 'r', 'd', 'l', 'u', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'l', 'l', 'd', 'd', 'r', 'd', 'r', 'u', 'u', 'l', 'u', 'r', 'd', 'l', 'l', 'd', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'r', 'd', 'd', 'l', 'u', 'l', 'u', 'u', 'r', 'd', 'd', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'd', 'l', 'u', 'u', 'l', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'd', 'r', 'r']
+test 6 (pq_len=100) Total steps: 108
+test 6 (pq_len=100) Time cost: 134.40778303146362
+----------------------------------------
+Testing with pq_len = 500
+test 4 (pq_len=100) Result path: ['d', 'l', 'l', 'u', 'r', 'r', 'r', 'u', 'l', 'l', 'l', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'r', 'd', 'd', 'r', 'u', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'l', 'l', 'd', 'r', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'u', 'l', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'r', 'u', 'u', 'l', 'd', 'l', 'd', 'r', 'u', 'u', 'r', 'r', 'd', 'l', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'l', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'd', 'r', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'u', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'd', 'd', 'd']
+test 4 (pq_len=100) Total steps: 114
+test 4 (pq_len=100) Time cost: 168.9380509853363
+----------------------------------------
+Testing with pq_len = 500
+test 3 (pq_len=500) Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'l', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'l', 'l', 'u', 'r', 'r', 'u', 'r', 'd', 'd', 'l', 'd', 'r', 'u', 'u', 'l', 'u', 'l', 'd', 'r', 'r', 'u', 'l', 'd', 'd', 'r', 'd']
+test 3 (pq_len=500) Total steps: 57
+test 3 (pq_len=500) Time cost: 934.5872793197632
+----------------------------------------
+Testing with pq_len = 1000
+test 5 (pq_len=500) Result path: ['u', 'r', 'd', 'l', 'l', 'u', 'l', 'd', 'r', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'r', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'r', 'u', 'u', 'r', 'd', 'l', 'd', 'l', 'l', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'u', 'u', 'r', 'r', 'd', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'r']
+test 5 (pq_len=500) Total steps: 65
+test 5 (pq_len=500) Time cost: 1296.3824398517609
+----------------------------------------
+Testing with pq_len = 1000
+test 6 (pq_len=500) Result path: ['d', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'd', 'l', 'l', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'r', 'u', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'u', 'l', 'd', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'r']
+test 6 (pq_len=500) Total steps: 72
+test 6 (pq_len=500) Time cost: 1457.8595025539398
+----------------------------------------
+Testing with pq_len = 1000
+test 4 (pq_len=500) Result path: ['u', 'l', 'd', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'l', 'u', 'l', 'd', 'd', 'r', 'u', 'u', 'r', 'r', 'd', 'd', 'd', 'l', 'u', 'r', 'u', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'd', 'd', 'd']
+test 4 (pq_len=500) Total steps: 68
+test 4 (pq_len=500) Time cost: 1713.9099323749542
+----------------------------------------
+Testing with pq_len = 1000
+test 3 (pq_len=1000) Result path: ['l', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'l', 'u', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'd', 'r']
+test 3 (pq_len=1000) Total steps: 49
+test 3 (pq_len=1000) Time cost: 2325.130981683731
+----------------------------------------
+Testing with pq_len = 2000
+test 5 (pq_len=1000) Result path: ['l', 'u', 'l', 'u', 'r', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'd', 'l', 'u', 'l', 'l', 'd', 'r', 'r', 'u', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'd', 'l', 'u', 'l', 'u', 'r', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'd', 'd']
+test 5 (pq_len=1000) Total steps: 61
+test 5 (pq_len=1000) Time cost: 5247.9276003837585
+----------------------------------------
+Testing with pq_len = 2000
+test 4 (pq_len=1000) Result path: ['u', 'l', 'd', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'l', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'r', 'u', 'l', 'u', 'l', 'd', 'l', 'd', 'r', 'r', 'r', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'd']
+test 4 (pq_len=1000) Total steps: 56
+test 4 (pq_len=1000) Time cost: 5743.598755836487
+----------------------------------------
+Testing with pq_len = 2000
+test 6 (pq_len=1000) Result path: ['d', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'r', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'l', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'd', 'd', 'r', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'l', 'd', 'd', 'r', 'u', 'r', 'd', 'd', 'r']
+test 6 (pq_len=1000) Total steps: 70
+test 6 (pq_len=1000) Time cost: 6319.565955400467
+----------------------------------------
+Testing with pq_len = 2000
+test 3 (pq_len=2000) Result path: ['l', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'l', 'u', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'd', 'r']
+test 3 (pq_len=2000) Total steps: 49
+test 3 (pq_len=2000) Time cost: 7294.267405748367
+----------------------------------------
+Testing with pq_len = 4000
+test 4 (pq_len=2000) Result path: ['r', 'u', 'u', 'l', 'l', 'd', 'd', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'r', 'u', 'r', 'r', 'u', 'l', 'u', 'l', 'd', 'r', 'd', 'r', 'd', 'l', 'u', 'u', 'u', 'l', 'l', 'd', 'd', 'r', 'r', 'u', 'r', 'd', 'l', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'd']
+test 4 (pq_len=2000) Total steps: 52
+test 4 (pq_len=2000) Time cost: 17179.715322971344
+----------------------------------------
+Testing with pq_len = 4000
+test 5 (pq_len=2000) Result path: ['u', 'r', 'd', 'l', 'l', 'u', 'l', 'd', 'r', 'u', 'r', 'r', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'r', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'u', 'r', 'd', 'l', 'l', 'd', 'l', 'd', 'r', 'u', 'u', 'u', 'r', 'r', 'd', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'r']
+test 5 (pq_len=2000) Total steps: 63
+test 5 (pq_len=2000) Time cost: 21655.551879405975
+----------------------------------------
+Testing with pq_len = 4000
+test 6 (pq_len=2000) Result path: ['d', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'r', 'd', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'l', 'l', 'd', 'r', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'r', 'd', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'r']
+test 6 (pq_len=2000) Total steps: 70
+test 6 (pq_len=2000) Time cost: 24824.71042585373
+----------------------------------------
+Testing with pq_len = 4000
+test 3 (pq_len=4000) Result path: ['l', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'd', 'l', 'u', 'u', 'r', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'l', 'u', 'u', 'r', 'r', 'r', 'd', 'l', 'l', 'u', 'r', 'd', 'd', 'r']
+test 3 (pq_len=4000) Total steps: 49
+test 3 (pq_len=4000) Time cost: 25182.585606336594
+----------------------------------------
+Testing with pq_len = 8000

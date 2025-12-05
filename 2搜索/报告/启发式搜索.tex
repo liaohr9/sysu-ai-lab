@@ -1,0 +1,753 @@
+{
+    \section{启发式搜索}
+    \subsection{实验目的}
+    \begin{enumerate}
+        \item 理解启发式搜索的基本思想，掌握 A* 和 IDA* 算法的实现原理。
+        \item 掌握启发式函数的设计方法，能够根据问题特性自定义启发式函数。
+        \item 通过编写并调试 Python 代码，解决 15-Puzzle 问题，输出解的移动顺序。
+        \item 掌握代码中类之间的关系以及各函数的作用，能够通过文档生成工具清晰展示代码结构和实现方法。
+    \end{enumerate}
+    
+    \subsection{实验任务}
+    \begin{enumerate}
+        \item 实现 A* 算法函数 \texttt{A\_star}，输入为 \texttt{Puzzle} 对象，输出为解的移动顺序。
+        \item 实现 IDA* 算法函数 \texttt{IDA\_star}，输入为 \texttt{Puzzle} 对象，输出为解的移动顺序。
+        \item 自定义启发式函数，支持曼哈顿距离、线性冲突等多种启发式计算方法。
+    \end{enumerate}
+    
+    \subsection{实验原理}
+    \subsubsection{A* 算法}
+    A* 算法是一种基于启发式搜索的路径规划算法，其核心思想是通过估计函数 $f(n) = g(n) + h(n)$ 来选择最优路径，其中：
+    \begin{itemize}
+        \item $g(n)$ 表示从起点到当前节点 $n$ 的实际代价。
+        \item $h(n)$ 表示从当前节点 $n$ 到目标节点的启发式估计代价。
+        \item $f(n)$ 表示从起点经过当前节点到目标节点的总估计代价。
+    \end{itemize}
+    A* 算法通过优先扩展 $f(n)$ 最小的节点，逐步逼近目标状态，直到找到最优解。
+    
+    \subsubsection{IDA* 算法}
+    IDA* 算法是 A* 算法的改进版本，采用迭代加深的方式避免了 A* 算法中优先队列的高内存开销。其核心思想是：
+    \begin{itemize}
+        \item 初始设定阈值 $f_{bound} = h(S)$，其中 $S$ 为起始状态。
+        \item 在每次搜索中，扩展当前节点 $n$ 并计算 $f(n) = g(n) + h(n)$。
+        \item 若 $f(n) > f_{bound}$，则剪枝，并记录新的最小超出值作为下一次迭代的新阈值。
+        \item 若找到目标状态，则返回路径；若无解，则返回失败。
+    \end{itemize}
+    
+    \subsubsection{启发式函数}
+    启发式函数是 A* 和 IDA* 算法的核心，其设计直接影响算法的效率和解的质量。本实验中实现了以下启发式函数：
+    \begin{itemize}
+        \item \textbf{曼哈顿距离}：计算每个数字到目标位置的水平和垂直距离之和。
+        \item \textbf{欧几里得距离}：计算每个数字到目标位置的直线距离。
+        \item \textbf{线性冲突 + 曼哈顿距离}：在同一行或列中，两个数字的目标位置冲突时，增加额外代价的曼哈顿距离。
+        \item \textbf{线性冲突 + 欧几里得距离}：在同一行或列中，两个数字的目标位置冲突时，增加额外代价的欧几里得距离。
+        \item \textbf{线性冲突 + 曼哈顿距离（$g=0$）}：在 $g=0$ 的情况下，考虑线性冲突时的曼哈顿距离。
+        \item \textbf{线性冲突 + 欧几里得距离（$g=0$）}：在 $g=0$ 的情况下，考虑线性冲突时的欧几里得距离。
+    \end{itemize}
+    
+    \subsection{算法描述}
+    \subsubsection{A* 算法描述}
+    \begin{algorithm}[H]
+    \caption{A* 算法伪代码}
+    \begin{algorithmic}[1]
+    \Procedure{A\_star}{Puzzle $puzzle$}
+        \State 初始化优先队列 $pq$，将初始状态加入队列
+        \State 初始化访问集合 $visited$
+        \While{$pq$ 非空}
+            \State 弹出 $pq$ 中 $f(n)$ 最小的节点 $now$
+            \If{$now$ 为目标状态}
+                \State 返回 $now.path$
+            \EndIf
+            \State 将 $now$ 加入 $visited$
+            \ForAll{可能的移动方向 $dir$}
+                \State 生成新状态 $new\_puzzle$
+                \If{$new\_puzzle$ 未被访问}
+                    \State 将 $new\_puzzle$ 加入 $pq$
+                \EndIf
+            \EndFor
+        \EndWhile
+    \EndProcedure
+    \end{algorithmic}
+    \end{algorithm}
+
+    \textbf{关键代码}
+
+    \begin{minted}{python}
+    def A_star(puzzle: Puzzle, pq_len:int = 10000) -> list:
+        visited = set()
+        pq = []
+        heapq.heappush(pq, (puzzle.f_fun(), puzzle))
+        
+        pq_len_ = int(pq_len * 3 / 2)
+
+        while pq:
+            # 剪枝优化
+            if len(pq) > pq_len:
+                pq = heapq.nsmallest(pq_len_, pq)
+            _, now = heapq.heappop(pq)
+            if now.is_solved():
+                return now.path
+            visited.add(now.str)
+            for direction in ["u", "d", "l", "r"]:
+                new_puzzle = copy.deepcopy(now)
+                new_puzzle.move(direction)
+                if new_puzzle.str not in visited:
+                    heapq.heappush(pq, (new_puzzle.f_fun(), new_puzzle))
+    \end{minted}
+
+    \subsubsection{IDA* 算法描述}
+    \begin{algorithm}[H]
+    \caption{IDA* 算法伪代码}
+    \begin{algorithmic}[1]
+    \Procedure{IDA\_star}{Puzzle $puzzle$}
+        \State 初始化阈值 $f_{bound} = h(S)$
+        \While{True}
+            \State 初始化访问集合 $visited$
+            \State 调用 \texttt{dfs} 函数，传入当前阈值 $f_{bound}$
+            \If{找到目标状态}
+                \State 返回路径
+            \ElsIf{无解}
+                \State 返回失败
+            \Else
+                \State 更新 $f_{bound}$ 为大于当前阈值的最小值
+            \EndIf
+        \EndWhile
+    \EndProcedure
+    \end{algorithmic}
+    \end{algorithm}
+
+    \textbf{关键代码}
+
+    \begin{minted}{python}
+    def IDA_star(puzzle: Puzzle) -> list:
+        # f     = g +  h
+        f_bound = 0 + puzzle.h_fun()
+        while True:
+            visited = set()
+            new_f, res = dfs(puzzle, 0, f_bound, visited)
+            
+            if new_f == -1:
+                return res
+            if new_f == float('inf'):
+                return None
+
+            f_bound = new_f
+            # print(f"new f bound: {f_bound}")
+    \end{minted}
+
+    \begin{minted}{python}
+    def dfs(puzzle: Puzzle, g: int, f_bound: int, visited: set) -> tuple:
+        visited.add(puzzle.str)
+        f = g + puzzle.h_fun()
+        if f > f_bound:
+            return (f, None)
+        if puzzle.is_solved():
+            return (-1, puzzle.path)
+
+        min_f_over_bound = float("inf")
+
+        pq = []
+        # heapq.heappush(pq, (puzzle.f_fun(), puzzle))
+        
+        for dir in ["u", "d", "l", "r"]:
+            new_puzzle = copy.deepcopy(puzzle)
+            new_puzzle.move(dir)
+            if new_puzzle.str not in visited:
+                heapq.heappush(pq, (new_puzzle.f_fun(), new_puzzle))
+            
+        while pq:
+            _, best_step = heapq.heappop(pq)
+            new_f, res = dfs(best_step, g + 1, f_bound, visited)
+            
+            if new_f == -1:
+                return (-1, res)
+            
+            min_f_over_bound = min(new_f, min_f_over_bound)
+            
+        visited.remove(puzzle.str)  # 回溯：移除当前状态
+        return (min_f_over_bound, None)
+    \end{minted}
+    
+
+    \subsubsection{关键数据结构}
+    \begin{enumerate}
+        \item \textbf{Puzzle 类}：表示 15-Puzzle 问题的状态，包含以下成员变量和函数：
+        \item \textbf{成员变量}： 
+        \begin{itemize}
+            \item \texttt{board}：当前拼图的状态矩阵。
+            \item \texttt{len}：拼图的大小（例如，4 表示 4x4 拼图）。
+            \item \texttt{path}：从初始状态到当前状态的移动路径。
+            \item \texttt{steps}：从初始状态到当前状态的移动步数。
+            \item \texttt{str}：当前状态的字符串表示，用于快速比较和存储。
+            \item \texttt{zero\_x}：空格（0）的行索引。
+            \item \texttt{zero\_y}：空格（0）的列索引。
+        \end{itemize}
+        
+        \begin{itemize}
+            \item \texttt{print()}：以可读格式打印当前拼图状态。
+            \item \texttt{move(direction)}：根据指定方向（'u', 'd', 'l', 'r'）移动空格。
+            \item \texttt{find\_zero()}：找到拼图中空格（0）的当前位置。
+            \item \texttt{is\_solved()}：判断当前状态是否为目标状态。
+            \item \texttt{h\_manhattan()}：计算当前状态的曼哈顿距离启发式值。
+            \item \texttt{h\_euclidean()}：计算当前状态的欧几里得距离启发式值。
+            \item \texttt{conflict()}：计算当前状态中的线性冲突数量。
+            \item \texttt{board2str()}：将当前拼图状态转换为字符串表示。
+            \item \texttt{h\_linear\_conflict()}：计算当前状态的线性冲突启发式值。
+            \item \texttt{h\_custom()}：自定义启发式函数的占位符。
+            \item \texttt{h\_fun()}：使用选定的启发式函数计算启发式值。
+            \item \texttt{f\_fun()}：计算评估函数 $f(n) = g(n) + h(n)$。
+        \end{itemize}
+    \end{enumerate}
+    
+    \subsection{实验结果}
+
+    测试运行命令（欧拉距离+线性冲突）：
+
+    \begin{minted}{shell}
+        python test.py
+    \end{minted}
+    
+    通过对提供的测试用例进行实验,现在定义6个测试用例，分别为：
+    \subsubsection{测试用例及初始状态}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{ccc}
+    \begin{minipage}{0.3\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    1 & 2 & 4 & 8 \\ \hline
+    5 & 7 & 11 & 10 \\ \hline
+    13 & 15 & 0 & 3 \\ \hline
+    14 & 6 & 9 & 12 \\ \hline
+    \end{tabular}
+    \end{minipage}
+    &
+    \begin{minipage}{0.3\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    5 & 1 & 3 & 4 \\ \hline
+    2 & 7 & 8 & 12 \\ \hline
+    9 & 6 & 11 & 15 \\ \hline
+    0 & 13 & 10 & 14 \\ \hline
+    \end{tabular}
+    \end{minipage}
+    &
+    \begin{minipage}{0.3\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    14 & 10 & 6 & 0 \\ \hline
+    4 & 9 & 1 & 8 \\ \hline
+    2 & 3 & 5 & 11 \\ \hline
+    12 & 13 & 7 & 15 \\ \hline
+    \end{tabular}
+    \end{minipage}
+    \end{tabular}
+    \end{table}
+    
+    \vspace{1em}
+    
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{ccc}
+    \begin{minipage}{0.3\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    6 & 10 & 3 & 15 \\ \hline
+    14 & 8 & 7 & 11 \\ \hline
+    5 & 1 & 0 & 2 \\ \hline
+    13 & 12 & 9 & 4 \\ \hline
+    \end{tabular}
+    \end{minipage}
+    &
+    \begin{minipage}{0.3\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    11 & 3 & 1 & 7 \\ \hline
+    4 & 6 & 8 & 2 \\ \hline
+    15 & 9 & 10 & 13 \\ \hline
+    14 & 12 & 0 & 5 \\ \hline
+    \end{tabular}
+    \end{minipage}
+    &
+    \begin{minipage}{0.3\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|c|}
+    \hline
+    0 & 5 & 15 & 14 \\ \hline
+    7 & 9 & 6 & 13 \\ \hline
+    1 & 2 & 12 & 10 \\ \hline
+    8 & 11 & 4 & 3 \\ \hline
+    \end{tabular}
+    \end{minipage}
+    \end{tabular}
+    \caption{测试用例初始状态（从左到右，从上到下分别为123 456）}
+    \end{table}
+    
+    \subsubsection{实验结果}
+    
+    \textbf{最优结果分析：}
+    \textbf{A*}
+    在所有的测试中，时间消耗最少的是线性冲突+欧拉距离 g=0 的启发式函数，这里用作样例，其输出如下：
+    
+    (注意：下面的lrud是对于空块的移动方向，l表示左，r表示右，u表示上，d表示下)
+    \begin{minted}{shell}
+        Running tests...  
+        Running tests...1  
+        Test case 1:  
+        test 1 Result path: ['u', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'u', 'r', 'u', 'l', 'd', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']  
+        test 1 Total steps: 22
+        test 1 Time cost: 0.008835554122924805
+        ----------------------------------------
+        Running tests...2
+        Test case 2:
+        test 2 Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+        test 2 Total steps: 15
+        test 2 Time cost: 0.0044977664947509766
+        ----------------------------------------
+        Running tests...3
+        Test case 3:
+        test 3 Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'r', 'd', 'l', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'd', 'l', 'd', 'd', 'r', 'u', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'l', 'd', 'r', 'u', 'u', 'l', 'u', 'l', 'l', 'd', 'r', 'r', 'r', 'u', 'l', 'd', 'd', 'r', 'd']
+        test 3 Total steps: 57
+        test 3 Time cost: 1.5667624473571777
+        ----------------------------------------
+        Running tests...4
+        Test case 4:
+        Running tests...5
+        Test case 5:
+        test 4 Result path: ['r', 'u', 'u', 'l', 'd', 'l', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'u', 'u', 'l', 'd', 'd', 'l', 'l', 'u', 'r', 'u', 'l', 'd', 'r', 'd', 'l', 'd', 'r', 'u', 'l', 'u', 'r', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'r', 'd', 'l', 'd', 'l', 'u', 'l', 'd', 'r', 'r', 'r']    
+        test 4 Total steps: 56
+        test 4 Time cost: 2.1285624504089355
+        ----------------------------------------
+        test 5 Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'u', 'l', 'l', 'd', 'r', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'u', 'l', 'd', 'd', 'r', 'r', 'u', 'l', 'd', 'd', 'l', 'l', 'u', 'r', 'r', 'd', 'l', 'u', 'u', 'r', 'r', 'u', 'l', 'l', 'd', 'd', 'r', 'u', 'u', 'l', 'l', 'd', 'd', 'd', 'r', 'u', 'u', 'u', 'r', 'd', 'r', 'd', 'd']
+        test 5 Total steps: 67
+        test 5 Time cost: 0.7859563827514648
+        ----------------------------------------
+        Running tests...6
+        Test case 6:
+        test 6 Result path: ['d', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'r', 'd', 'l', 'u', 'u', 'r', 'r', 'r', 'u', 'l', 'l', 'd', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'r', 'u', 'l', 'd', 'r', 'd', 'd', 'l', 'u', 'u', 'l', 'u', 'r', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'l', 'l', 'd', 'd', 'd', 'r', 'u', 'u', 'l', 'u', 'r', 'd', 'd', 'r', 'r', 'd']
+        test 6 Total steps: 74
+        test 6 Time cost: 0.13565969467163086
+        ----------------------------------------
+        All tests done.
+        Saving results?
+        Y/N: n
+        Results not saved.
+    \end{minted}
+
+    \textbf{IDA*}
+    在所有的测试中，时间消耗最少的是线性冲突+欧拉距离 g=0 的启发式函数，这里用作样例，其输出如下：
+    
+    (注意：下面的lrud是对于空块的移动方向，l表示左，r表示右，u表示上，d表示下)
+
+    \begin{minted}{python}
+    Running tests...
+    Running tests...1
+    Test case 1:
+    test 1 Result path: ['u', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'd', 'l', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'l', 'u', 'r', 'r', 'r', 'd']
+    test 1 Total steps: 24
+    test 1 Time cost: 0.00618290901184082
+    ----------------------------------------
+    Running tests...2
+    Test case 2:
+    test 2 Result path: ['r', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'u', 'r', 'd', 'd', 'd', 'r', 'r']
+    test 2 Total steps: 15
+    test 2 Time cost: 0.003050088882446289
+    ----------------------------------------
+    Running tests...3
+    Test case 3:
+    test 3 Result path: ['l', 'd', 'd', 'l', 'u', 'l', 'u', 'r', 'r', 'r', 'd', 'd', 'l', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'r', 'd', 'd', 'l', 'l', 'u', 'r', 'd', 'l', 'u', 'u', 'r', 'd', 'r', 'd', 'l', 'u', 'u', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'd', 'l', 'u', 'l', 'd', 'r', 'd', 'l', 'u', 'u', 'r', 'd', 'l', 'd', 'd', 'r', 'r', 'r']
+    test 3 Total steps: 69
+    test 3 Time cost: 0.7155818939208984
+    ----------------------------------------
+    Running tests...4
+    Test case 4:
+    test 4 Result path: ['r', 'u', 'u', 'l', 'd', 'd', 'd', 'l', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'r', 'r', 'u', 'u', 'l', 'l', 'd', 'l', 'u', 'r', 'd', 'r', 'u', 'l', 'd', 'd', 'l', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'r', 'r', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'l', 'l', 'u', 'r', 'u', 'r', 'd', 'd', 'd']
+    test 4 Total steps: 58
+    test 4 Time cost: 0.3826756477355957
+    ----------------------------------------
+    Running tests...5
+    Test case 5:
+    test 5 Result path: ['l', 'l', 'u', 'r', 'r', 'r', 'd', 'l', 'u', 'r', 'u', 'l', 'u', 'l', 'l', 'd', 'r', 'u', 'l', 'd', 'd', 'r', 'u', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'r', 'd', 'r', 'd', 'l', 'u', 'r', 'r', 'u', 'u', 'l', 'l', 'l', 'd', 'd', 'd', 'r', 'u', 'u', 'r', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'd', 'l', 'l', 'l', 'u', 'r', 'u', 'r', 'd', 'r', 'd', 'd']
+    test 5 Total steps: 69
+    test 5 Time cost: 3.2262651920318604
+    ----------------------------------------
+    Running tests...6
+    Test case 6:
+    test 6 Result path: ['d', 'd', 'r', 'u', 'u', 'l', 'd', 'd', 'd', 'r', 'u', 'l', 'u', 'r', 'r', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'r', 'd', 'd', 'd', 'l', 'u', 'u', 'u', 'l', 'd', 'd', 'r', 'u', 'l', 'u', 'l', 'd', 'd', 'r', 'd', 'l', 'u', 'r', 'r', 'u', 'u', 'r', 'd', 'd', 'l', 'u', 'r', 'd', 'd', 'l', 'l', 'u', 'u', 'l', 'u', 'r', 'd', 'd', 'r', 'd', 'r', 'u', 'u', 'l', 'd', 'r', 'u', 'l', 'd', 'l', 'd', 'r', 'r', 'u', 'u', 'l', 'd', 'r', 'd']
+    test 6 Total steps: 96
+    test 6 Time cost: 0.10496807098388672
+    ----------------------------------------
+    \end{minted}
+
+    我们对其他启发式函数分别对6个测例进行了测试，结果如下：
+    
+    \textbf{A*启发式函数：曼哈顿距离}
+    
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 22 & 0.015s \\ \hline
+            2 & 15 & 0.004s \\ \hline
+            3 & 49 & 362.08s \\ \hline
+            4 & 48 & 689.78s \\ \hline
+            5 & - & - \\ \hline
+            6 & - & - \\ \hline
+    \end{tabular}
+    \caption{A*曼哈顿距离}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/A_star - manhattan.jpg}
+    \caption{A*曼哈顿距离}
+    \label{fig:A_star_manhattan}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{A*启发式函数：欧几里得距离}
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 22 & 0.0052s \\ \hline
+            2 & 15 & 0.0000s \\ \hline
+            3 & 57 & 0.7760s \\ \hline
+            4 & 54 & 4.4745s \\ \hline
+            5 & 61 & 3.2982s \\ \hline
+            6 & 70 & 1.4215s \\ \hline
+    \end{tabular}
+    \caption{A*欧几里得距离}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/A_star - euclidean.jpg}
+    \caption{A*欧几里得距离}
+    \label{fig:A_star}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{A*启发式函数：线性冲突 + 曼哈顿距离}
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 22 & 0.0347s \\ \hline
+            2 & 15 & 0.0035s \\ \hline
+            3 & 49 & 154.89s \\ \hline
+            4 & 48 & 307.96s \\ \hline
+            5 & - & - \\ \hline
+            6 & - & - \\ \hline
+    \end{tabular}
+    \caption{A*线性冲突 + 曼哈顿距离}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/A_star - linear_conflict_man_with_step.jpg}
+    \caption{A*线性冲突 + 曼哈顿距离}
+    \label{fig:A_star_linear_manhattan}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{A*启发式函数：线性冲突 + 欧几里得距离}
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+                1 & 22 & 0.0061s \\ \hline
+                2 & 15 & 0.0028s \\ \hline
+                3 & 57 & 0.6843s \\ \hline
+                4 & 54 & 1.1896s \\ \hline
+                5 & 61 & 0.5763s \\ \hline
+                6 & 68 & 0.1788s \\ \hline
+    \end{tabular}
+    \caption{A*线性冲突 + 欧几里得距离}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/A_star - linear_conflict_euc_with_step.jpg}
+    \caption{A*线性冲突 + 欧几里得距离}
+    \label{fig:A_star_linear_euclidean}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{A*启发式函数：线性冲突 + 曼哈顿距离（$g=0$）}
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 48 & 0.0389s \\ \hline
+            2 & 15 & 0.0020s \\ \hline
+            3 & 91 & 0.0519s \\ \hline
+            4 & 82 & 0.0941s \\ \hline
+            5 & 137 & 0.1396s \\ \hline
+            6 & 108 & 0.0334s \\ \hline
+    \end{tabular}
+    \caption{A*线性冲突 + 曼哈顿距离（$g=0$）}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/A_star - linear_conflict_man_without_step.jpg}
+    \caption{A*线性冲突 + 曼哈顿距离（$g=0$）}
+    \label{fig:A_star_linear_manhattan_g0}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{A*启发式函数：线性冲突 + 欧几里得距离（$g=0$）}
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 22 & 0.0088s \\ \hline
+            2 & 15 & 0.0045s \\ \hline
+            3 & 57 & 1.5668s \\ \hline
+            4 & 56 & 2.1286s \\ \hline
+            5 & 67 & 0.7860s \\ \hline
+            6 & 74 & 0.1357s \\ \hline
+    \end{tabular}
+    \caption{A*线性冲突 + 欧几里得距离（$g=0$）}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/A_star - linear_conflict_euc_without_step.jpg}
+    \caption{A*线性冲突 + 欧几里得距离（$g=0$）}
+    \label{fig:A_star_linear_euclidean_g0}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{IDA*启发式函数：曼哈顿距离}
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 22 & 0.0167s \\ \hline
+            2 & 15 & 0.0020s \\ \hline
+            3 & 59 & 565.14s \\ \hline
+            4 & 78 & 790.00s \\ \hline
+            5 & 65 & 4800.93s \\ \hline
+            6 & 72 & 8867.97s \\ \hline
+    \end{tabular}
+    \caption{IDA*曼哈顿距离}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/IDA_star - manhattan.jpg}
+    \caption{IDA*曼哈顿距离}
+    \label{fig_IDA_star_manhattan}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{IDA*启发式函数：欧几里得距离}
+    
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 24 & 0.0070s \\ \hline
+            2 & 15 & 0.0054s \\ \hline
+            3 & 69 & 0.5554s \\ \hline
+            4 & 58 & 0.3665s \\ \hline
+            5 & 69 & 3.0720s \\ \hline
+            6 & 96 & 0.1072s \\ \hline
+    \end{tabular}
+    \caption{IDA*欧几里得距离}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/IDA_star - euclidean.jpg}
+    \caption{IDA*欧几里得距离}
+    \label{fig_IDA_star_euclidean}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{IDA*启发式函数：线性冲突 + 曼哈顿距离}
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 22 & 0.0202s \\ \hline
+            2 & 15 & 0.0034s \\ \hline
+            3 & 61 & 501.45s \\ \hline
+            4 & 52 & 46.51s \\ \hline
+            5 & 59 & 219.98s \\ \hline
+            6 & 66 & 1130.20s \\ \hline
+    \end{tabular}
+    \caption{IDA*线性冲突 + 曼哈顿距离}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/IDA_star - linear_conflict_man_with_step.jpg}
+    \caption{IDA*线性冲突 + 曼哈顿距离}
+    \label{fig_IDA_star_linear_manhattan}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{IDA*启发式函数：线性冲突 + 欧几里得距离}
+    \begin{table}[H]
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+            测试用例 & 搜索深度 & 运行时间 \\ \hline
+            1 & 24 & 0.0050s \\ \hline
+            2 & 15 & 0.0050s \\ \hline
+            3 & 69 & 0.5142s \\ \hline
+            4 & 58 & 0.3676s \\ \hline
+            5 & 69 & 3.2171s \\ \hline
+            6 & 96 & 0.1014s \\ \hline
+    \end{tabular}
+    \caption{IDA*线性冲突 + 欧几里得距离}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.5\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{img/visualize/single/IDA_star - linear_conflict_euc_with_step.jpg}
+    \caption{IDA*线性冲突 + 欧几里得距离}
+    \label{fig_IDA_star_linear_euclidean}
+    \end{minipage}
+    \end{table}
+    
+    \textbf{A*不同启发式函数测试结论}
+    
+    从实验结果中可以看出，A*算法在使用不同启发式函数时，搜索深度和运行时间存在显著差异。具体来说，其运行时间随着搜索深度的增大而增长（但不是完全线性的），可能会因为某个节点被搜索的先后顺序不同，而产生较大差别。使用曼哈顿距离和线性冲突 + 欧拉距离的启发式函数时，搜索深度较小且运行时间较短，在0.5s内即可完成搜索。而使用纯曼哈顿距离和线性冲突 + 曼哈顿距离的启发式函数时，搜索深度较大且运行时间较长，在某些测试中内存占用超过了16G，实在是看不下去了，认为搜索失败。
+    
+    在实验过程中，我们在不经意间尝试将启发式函数的 $g$ 值设为0，发现搜索深度和运行时间都大幅降低，尤其是线性冲突 + 曼哈顿距离的启发式函数，部分原来不能运行出来的测试用例在设为0后成功运行出来了，而且时间大幅度缩短。剖析其原因，g是初始状态到当前状态的实际代价，设为0后，启发式函数只考虑了当前状态到目标状态的估计代价，避开了实际代价的影响。而在实际的搜索中，为了达成一些目标状态，可能需要经过一些不必要的状态，也就是绕个远路，而在g不等于0的情况下，启发式函数会将这些绕路的状态考虑到后面中，从而可能“完美错过”理想搜索路径。
+    
+    \textbf{A*队列长度与搜索深度、运行时间关系}
+    
+    特别地，我们关注到A*算法对内存的爆炸性使用，运行了两个小时的测试用例，内存使用情况达到了16G，超过了一般个人电脑的负载限制，我们很感兴趣如果限制队列长度，即限制内存使用，是否会影响其搜索深度和运行时间。我们对队列长度限制在100，500，1000，2000，4000，8000，10000，20000进行了测试，（超过6h没有出结果的视作无效）并将实验结果整理如下：
+    
+    \textbf{A*启发式函数：曼哈顿距离（队列长度限制）}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        例 & 100 & 500 & 1000 & 2000 & 4000 & 8000 & 10000 & 20000 \\ \hline
+        1 & 22/0.047 & 22/0.068 & 22/0.089 & 22/0.109 & 22/0.13 & 22/0.15 & 22/0.171 & 22/0.191 \\ \hline
+        2 & 15/0.005 & 15/0.01 & 15/0.013 & 15/0.015 & 15/0.021 & 15/0.021 & 15/0.026 & 15/0.031 \\ \hline
+        3 & 119/139.3 & 71/1488 & 61/5379 & 59/19876 & - & - & - & - \\ \hline
+        4 & 98/109.4 & 68/1533 & 64/6452 & 56/20137 & - & - & - & - \\ \hline
+        5 & 109/122.4 & 85/2014 & 67/6819 & 67/25006 & - & - & - & - \\ \hline
+        6 & 104/123 & 98/2464 & 72/8223 & 70/27026 & - & - & - & - \\ \hline
+    \end{tabular}
+    \caption{A*曼哈顿距离（队列长度限制）}
+    \end{table}
+    
+    \textbf{A*启发式函数：欧几里得距离（队列长度限制）}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        例 & 100 & 500 & 1000 & 2000 & 4000 & 8000 & 10000 & 20000 \\ \hline
+        1 & 22/0.005 & 22/0.021 & 22/0.026 & 22/0.04 & 22/0.049 & 22/0.057 & 22/0.068 & 22/0.078 \\ \hline
+        2 & 15/0.008 & 15/0.011 & 15/0.015 & 15/0.018 & 15/0.019 & 15/0.026 & 15/0.029 & 15/0.03 \\ \hline
+        3 & 121/91.63 & 61/1084 & 59/5731 & 59/10102 & 59/13937 & 59/16999 & 59/17006 & 59/32394 \\ \hline
+        4 & 106/84.62 & 56/642.9 & 56/2107 & 56/8405 & 56/10102 & 56/13937 & 56/16999 & 56/32394 \\ \hline
+        5 & 71/26.82 & 63/681.2 & 61/7723 & 61/12599 & 61/15852 & 61/16992 & 61/16999 & 61/17006 \\ \hline
+        6 & 84/22.27 & 80/2547.3 & 78/5502.7 & 74/23876 & - & - & - & - \\ \hline
+    \end{tabular}
+    \caption{A*欧几里得距离（队列长度限制）}
+    \end{table}
+    
+    \textbf{A*启发式函数：线性冲突 + 曼哈顿距离（队列长度限制）}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        例 & 100 & 500 & 1000 & 2000 & 4000 & 8000 & 10000 & 20000 \\ \hline  
+        1 & 22/0.02 & 22/0.038 & 22/0.053 & 22/0.066 & 22/0.089 & 22/0.108 & 22/0.127 & 22/0.14 \\ \hline
+        2 & 15/0.005 & 15/0.011 & 15/0.016 & 15/0.021 & 15/0.026 & 15/0.031 & 15/0.036 & 15/0.04 \\ \hline
+        3 & 77/87.96 & 57/934.59 & 49/2325.1 & 49/7294.3 & 49/25183 & - & - & - \\ \hline
+        4 & 114/168.94 & 68/1713.9 & 56/5743.6 & 52/17180 & - & - & - & - \\ \hline
+        5 & 71/78.64 & 65/1296.4 & 61/5247.9 & 63/21656 & - & - & - & - \\ \hline
+        6 & 108/134.41 & 72/1457.9 & 70/6319.6 & 70/24825 & - & - & - & - \\ \hline
+    \end{tabular}
+    \caption{A*线性冲突 + 曼哈顿距离（队列长度限制）}
+    \end{table}
+    
+    \textbf{A*启发式函数：线性冲突 + 欧几里得距离（队列长度限制）}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        例 & 100 & 500 & 1000 & 2000 & 4000 & 8000 & 10000 & 20000 \\ \hline  
+        1 & 22/0.011 & 22/0.023 & 22/0.036 & 22/0.05 & 22/0.061 & 22/0.073 & 22/0.087 & 22/0.099 \\ \hline
+        2 & 15/0.005 & 15/0.008 & 15/0.008 & 15/0.017 & 15/0.022 & 15/0.025 & 15/0.028 & 15/0.035 \\ \hline
+        3 & 85/95.96 & 57/384.6 & 57/851.6 & 57/1387 & 57/1482 & 57/1483 & 57/1485 & 57/1487 \\ \hline
+        4 & 78/57.64 & 56/459.3 & 56/1122 & 56/2047 & 56/2575 & 56/2578 & 56/2580 & 56/2583 \\ \hline
+        5 & 67/18.28 & 67/171.4 & 67/340.2 & 67/370.5 & 67/371.5 & 67/372.5 & 67/373.6 & 67/374.6 \\ \hline
+        6 & 74/7.77 & 74/9.03 & 74/9.34 & 74/9.7 & 74/9.93 & 74/10.13 & 74/10.33 & 74/10.53 \\ \hline
+    \end{tabular}
+    \caption{A*线性冲突 + 欧几里得距离（队列长度限制）}
+    \end{table}
+    
+    % Repeat similar tables for the remaining heuristic functions
+    
+    \textbf{A*启发式函数：线性冲突 + 曼哈顿距离（$g=0$，队列长度限制）}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        例 & 100 & 500 & 1000 & 2000 & 4000 & 8000 & 10000 & 20000 \\ \hline  
+        1 & 76/1.79 & 72/1.93 & 72/2.07 & 72/2.29 & 72/2.53 & 72/2.82 & 72/3.01 & 72/3.34 \\ \hline
+        2 & 15/0.01 & 15/0.02 & 15/0.03 & 15/0.06 & 15/0.09 & 15/0.13 & 15/0.16 & 15/0.19 \\ \hline
+        3 & 83/0.95 & 105/1.31 & 105/1.52 & 105/1.82 & 105/2.22 & 105/2.73 & 105/3.18 & 105/3.46 \\ \hline
+        4 & 170/6.91 & 114/7.15 & 114/7.36 & 114/7.55 & 114/7.83 & 114/8.06 & 114/8.25 & 114/8.44 \\ \hline
+        5 & 151/6.79 & 163/19.2 & 157/19.5 & 157/19.8 & 157/20.1 & 157/20.4 & 157/20.7 & 157/21.0 \\ \hline
+        6 & 172/9.36 & 156/39.7 & 196/40.1 & 196/40.5 & 196/40.8 & 196/41.1 & 196/41.5 & 196/41.9 \\ \hline
+    \end{tabular}
+    \caption{A*线性冲突 + 曼哈顿距离（$g=0$，队列长度限制）}
+    \end{table}
+    
+    \textbf{A*启发式函数：线性冲突 + 欧几里得距离（$g=0$，队列长度限制）}
+    \begin{table}[H]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+        \hline
+        例 & 100 & 500 & 1000 & 2000 & 4000 & 8000 & 10000 & 20000 \\ \hline  
+        1 & 24/0.01 & 24/0.019 & 24/0.027 & 24/0.035 & 24/0.043 & 24/0.052 & 24/0.065 & 24/0.077 \\ \hline
+        2 & 15/0.005 & 15/0.016 & 15/0.02 & 15/0.029 & 15/0.035 & 15/0.047 & 15/0.06 & 15/0.09 \\ \hline
+        3 & 159/16.6 & 143/56.7 & 145/68.3 & 159/68.7 & 159/69.2 & 159/69.7 & 159/70.1 & 159/70.6 \\ \hline
+        4 & 106/2.05 & 142/5.02 & 140/5.23 & 140/5.44 & 140/5.65 & 140/5.92 & 140/6.31 & 140/6.54 \\ \hline
+        5 & 149/5.2 & 143/6.62 & 145/6.81 & 145/7.02 & 145/7.24 & 145/7.46 & 145/7.68 & 145/7.89 \\ \hline
+        6 & 100/1.33 & 100/1.51 & 100/1.69 & 100/1.84 & 100/2.03 & 100/2.21 & 100/2.37 & 100/2.54 \\ \hline
+    \end{tabular}
+    \caption{A*线性冲突 + 欧几里得距离（$g=0$，队列长度限制）}
+    \end{table}
+    
+    \textbf{队列长度限制的结论}
+    
+    从实验结果中可以看出，限制队列长度对高效率的算法几乎没有影响，搜索深度和运行时间都保持在一个较低的水平。而对于低效率的算法，过度（100）限制队列长度会导致搜索深度的增加，而运行时间的减少。我们认为这是因为限制队列长度后，一些有用的节点被丢弃了，导致搜索深度增加，而运行时间减少是因为插入队列的时间复杂度降低了。队列长度对搜索效率的影响都有一个阈值，超过这个阈值后，搜索深度变化将不大，剩下带来的只是运行时间因为队列长度的增加的增加。所以这给了我们一个启示：在实现搜索算法时，可以考虑一个合适的队列长度限制，一方面可以避免内存的爆炸性使用，另一方面也可以缩短运行时间。
+    
+}

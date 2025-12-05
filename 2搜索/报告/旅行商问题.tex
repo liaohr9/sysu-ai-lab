@@ -1,0 +1,268 @@
+{
+    
+\section{旅行商问题}
+\subsection{实验目的}
+\begin{enumerate}
+    \item 理解遗传算法的基本思想，掌握其在旅行商问题（TSP）中的应用。
+    \item 掌握遗传算法的各个模块，包括种群初始化、适应度评估、选择、交叉和变异操作。
+    \item 通过编写并调试 Python 代码，解决 TSP 问题，输出较优解路径。
+\end{enumerate}
+
+\subsection{实验任务}
+\begin{enumerate}
+    \item 实现遗传算法类 \texttt{GeneticAlgTSP}，解决旅行商问题。
+    \item 分析遗传算法的性能，并尝试优化交叉和变异操作。
+\end{enumerate}
+
+\subsection{实验原理}
+遗传算法是一种基于自然选择和遗传机制的优化算法，适用于解决复杂的组合优化问题。其核心思想是通过模拟生物进化过程，逐步优化解的质量。遗传算法的主要步骤包括：
+\begin{itemize}
+    \item \textbf{种群初始化}：随机生成若干个解作为初始种群。
+    \item \textbf{适应度评估}：根据目标函数计算每个解的适应度。
+    \item \textbf{选择操作}：根据适应度选择较优的解作为父代。
+    \item \textbf{交叉操作}：通过交换父代的部分基因生成新的解。
+    \item \textbf{变异操作}：随机改变部分基因以增加解的多样性。
+    \item \textbf{迭代更新}：重复上述步骤，直到满足终止条件。
+\end{itemize}
+
+\subsection{类 \texttt{GeneticAlgTSP} 的实现}
+\texttt{GeneticAlgTSP} 是一个用于解决旅行商问题（TSP）的遗传算法类。以下是该类的详细说明，包括其成员变量和主要函数。
+
+\subsubsection{成员变量}
+\begin{itemize}
+    \item \texttt{cfg}：配置字典，包含遗传算法的参数，如种群大小、迭代次数、突变概率等。
+    \item \texttt{cities}：存储城市坐标的 \texttt{numpy} 数组，每行表示一个城市的坐标。
+    \item \texttt{population}：当前种群列表，每个个体为一个城市编号的排列。
+    \item \texttt{n}：城市数量。
+    \item \texttt{record}：记录每次迭代的最优适应度值，用于绘制适应度变化曲线。
+    \item \texttt{best\_solution}：当前找到的最优路径（城市编号排列）。
+    \item \texttt{best\_dist}：当前找到的最短路径长度。
+\end{itemize}
+
+\subsubsection{主要函数}
+\begin{itemize}
+    \item \texttt{\_\_init\_\_(cfg)}：构造函数，加载配置文件，读取 TSP 数据，初始化种群，并开始迭代。
+    \item \texttt{load\_tsp(filename)}：读取 \texttt{.tsp} 文件并解析城市坐标。
+    \item \texttt{load\_cfg(cfg)}：加载配置字典，设置遗传算法的参数。
+    \item \texttt{initialize\_population()}：初始化种群，生成若干随机排列作为初始解。
+    \item \texttt{fitness(individual)}：计算个体的适应度，定义为路径总长度的倒数。
+    \item \texttt{selection()}：选择操作，根据适应度值选取种群中的个体生成新种群。
+    \item \texttt{reproduce(parent1, parent2)}：交叉操作，使用部分映射交叉（PMX）生成新个体。
+    \item \texttt{mutation(individual)}：突变操作，随机交换个体中两个城市的位置。
+    \item \texttt{iterate()}：迭代求解方法，执行选择、交叉和突变操作，更新种群。
+    \item \texttt{get\_best\_solution()}：获取当前种群中的最优解，包括路径和路径长度。
+    \item \texttt{plot\_progress(save\_path=None)}：绘制适应度变化曲线和最优路径图。
+\end{itemize}
+
+\subsubsection{遗传算法解决 TSP 算法描述}
+\begin{algorithm}[H]
+\caption{遗传算法解决 TSP}
+\begin{algorithmic}[1]
+\Procedure{GeneticAlgTSP}{cfg}
+    \State 读取 TSP 数据集文件 和 config 
+    \State 初始化种群 \texttt{population}
+    \For{$i = 1$ 到 \texttt{num\_iterations}}
+        \State 计算种群中每个个体的适应度
+        \State 根据适应度选择父代（精英选择）
+        \State 对父代进行交叉操作生成子代（简单交叉）
+        \State 对子代进行变异操作（简单交换）
+        \State 更新种群
+    \EndFor
+    \State 返回种群中的较优解
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{实验结果}
+
+运行命令（wi29）:
+
+\begin{minted}{bash}
+    python tsp.py
+\end{minted}
+
+如需使用其他数据集，只需修改cfg\_wi为其他，如cfg\_dj，cfg\_ja，cfg\_ch等。
+
+\textbf{计算环境}
+
+\begin{itemize}
+    \item 操作系统:Ubuntu 20.04
+    \item CPU 11th Gen Intel(R) Core(TM) i7-11700K
+    \item 内存:64GB
+    \item Python 版本:3.8.10
+    \item NumPy 版本:1.19.5
+    \item Matplotlib 版本:3.2.2
+\end{itemize}
+
+为了测试遗传算法的性能，我们使用了不同规模的 TSP 数据集在相同机器上进行实验。以下是实验结果的总结：
+\newpage
+\textbf{Western Sahara：wi29}
+
+\begin{figure}[H]
+        \centering
+        \includegraphics[width=0.6\textwidth]{../遗传/img/wi/image.png} % Ensure this file path is correct and the file exists
+        \caption{Western Sahara map}
+        \label{fig:wi29}
+\end{figure}
+
+参数设置如下：
+
+\begin{enumerate}
+    \item \texttt{tsp\_file}: \texttt{data/wi29.tsp}
+    \item \texttt{pop\_size}: 8000
+    \item \texttt{chosen\_rate}: 0.4
+    \item \texttt{num\_iterations}: 1000
+    \item \texttt{mutation\_rate}: 0.1
+\end{enumerate}
+
+8次实验结果如下：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{../遗传/img/wi/best_route_20250403-092931.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/wi/best_route_20250403-092936.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/wi/best_route_20250403-092941.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/wi/best_route_20250403-092945.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/wi/best_route_20250403-092958.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/wi/best_route_20250403-093134.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/wi/best_route_20250403-093222.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/wi/best_route_20250403-093331.png}
+    \caption{八次实验结果对比图}
+    \label{fig:exp_results}
+\end{figure}
+
+其中最好的结果为： 27601.173774493753
+
+官方最优结果为：27603
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../遗传/img/wi/best_route_20250403-093222.png}
+    \caption{最优路径图}
+    \label{fig:best_route}
+\end{figure}
+\newpage
+\textbf{Djibouti：dj38}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../遗传/img/dj/image.png} % Ensure this file path is correct and the file exists
+    \caption{Djibouti map}
+    \label{fig:dj38}
+\end{figure}
+
+参数设置如下：
+
+\begin{enumerate}
+    \item \texttt{tsp\_file}: \texttt{data/dj38.tsp}
+    \item \texttt{pop\_size}: 5000
+    \item \texttt{chosen\_rate}: 0.4
+    \item \texttt{mutation\_rate}: 0.1
+\end{enumerate}
+
+8次实验结果如下：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{../遗传/img/dj/best_route_20250403-004124.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/dj/best_route_20250403-004204.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/dj/best_route_20250403-010056.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/dj/best_route_20250403-005935.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/dj/best_route_20250403-010016.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/dj/best_route_20250403-010029.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/dj/best_route_20250403-010024.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/dj/best_route_20250403-010029.png}
+    \caption{八次实验结果对比图}
+    \label{fig:exp_results_dj}
+\end{figure}
+
+其中最好的结果为：6659
+
+官方最优结果为：6656
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../遗传/img/dj/best_route_20250403-010029.png}
+    \caption{最优路径图}
+    \label{fig:best_route_dj}
+\end{figure}
+
+\newpage
+\textbf{Japan：ja9847}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../遗传/img/ja/image.png}
+    \caption{Japan map}
+    \label{fig:ja9847}
+\end{figure}
+
+参数设置如下：
+
+\begin{enumerate}
+    \item \texttt{tsp\_file}: \texttt{data/ja9847.tsp}
+    \item \texttt{pop\_size}: 100
+    \item \texttt{chosen\_rate}: 0.4
+    \item \texttt{num\_iterations}: 100
+    \item \texttt{mutation\_rate}: 0.1
+\end{enumerate}
+
+
+8次实验结果如下：
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{../遗传/img/ja/best_route_20250403-120915.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/ja/best_route_20250403-121806.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/ja/best_route_20250403-121820.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/ja/best_route_20250403-121832.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/ja/best_route_20250403-121852.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/ja/best_route_20250403-121854.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/ja/best_route_20250403-121917.png}
+    \includegraphics[width=0.45\textwidth]{../遗传/img/ja/best_route_20250403-121832.png}
+    \caption{八次实验结果对比图}
+    \label{fig:exp_results_ja}
+\end{figure}
+
+其中最好的结果为：67,737,327.04293115
+
+官方最优结果为：49,192,400
+
+由于数据集较大，我们仅用比较小的种群数量迭代了1000代，旨在测试算法的迭代收敛性。最好的结果如下：
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../遗传/img/ja/best_route_20250403-121854.png}
+    \caption{最优路径图}
+    \label{fig:best_route_ja}
+\end{figure}
+
+\textbf{China：ch71009}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../遗传/img/ch/image.png}
+    \caption{China map}
+    \label{fig:ch71009}
+\end{figure}
+
+参数设置如下：
+
+\begin{enumerate}
+    \item \texttt{tsp\_file}: \texttt{data/ch71009.tsp}
+    \item \texttt{pop\_size}: 10
+    \item \texttt{chosen\_rate}: 0.4
+    \item \texttt{num\_iterations}: 100
+    \item \texttt{mutation\_rate}: 0.1
+\end{enumerate}
+
+由于中国城市数量过多，对机器的要求比较高，所以我们仅仅是用了一个比较小的样本和比较小的迭代次数，在机器上运行了12小时之后，旨在于绘出一副中国的tsp地图
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../遗传/img/ch/best_route_20250403-094042.png}
+    \caption{中国tsp路径图}
+    \label{fig:best_route_ch}
+\end{figure}

@@ -1,0 +1,77 @@
+\documentclass[a4paper,12pt]{ctexart}
+\usepackage{graphicx}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry}
+\usepackage{color, xcolor}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{minted}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\definecolor{bg}{rgb}{0.95,0.95,0.95}
+
+% \special{dvipdfmx:config z 0} %取消PDF压缩，加快速度（最终生成时建议注释此行）
+
+\setminted{
+    linenos,
+    frame=lines,
+    framesep=2mm,
+    breaklines,
+    bgcolor=bg,
+    baselinestretch=1.0,
+    numbersep=5pt,
+    numberblanklines=false,
+    tabsize=4
+}
+
+\geometry{a4paper, margin=1in}
+\setstretch{1.5}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{实验报告：启发式搜索}
+\fancyhead[R]{廖浩然——计算机科学与技术}
+\fancyfoot[C]{第 \thepage\ 页}
+
+\title{
+    \textbf{实验报告} \\
+    \textbf{实验二: 搜索算法}\\[1em]
+}
+\author{
+    \includegraphics[width=0.5\textwidth]{img/校徽.png} \\[1em]
+    廖浩然 \\ 学号: 23323068 \\ 教学班号: 计科六班 \\ 专业: 计算机科学与技术 \\ 学院: 计算机学院
+}
+\date{2024-2025 学年第二学期}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+\newpage
+
+\include{启发式搜索.tex}
+
+\include{旅行商问题.tex}
+
+\section{反思与总结}
+\subsection{启发式搜索}
+\begin{itemize}
+    \item \textbf{创新点}：实现了多种启发式函数，并支持动态切换。
+    \item \textbf{不足与改进}：在处理大规模状态空间时，IDA* 算法的效率仍有提升空间。
+\end{itemize}
+
+\subsection{旅行商问题}
+\begin{itemize}
+    \item \textbf{创新点}：实现了遗传算法解决 TSP 问题，并在不同数据集上分析了算法效果，并可视化结果。
+    \item \textbf{不足与改进}：交叉和变异操作的选择对算法性能影响较大，但只尝试了一种简单的交叉和变异方法。未来可以尝试其他更复杂的交叉和变异策略，如部分映射交叉（PMX）和逆转变异等。
+\end{itemize}
+
+\begin{thebibliography}{99}
+    \bibitem{ref1} 人工智能（第三版）贲可荣、张彦铎 清华大学出版社
+    \bibitem{ref2} https://www.math.uwaterloo.ca/tsp/world/countries.html
+    \bibitem{ref3} https://blog.csdn.net/Zhouzi\_heng/article/details/115035298
+\end{thebibliography}
+
+\end{document}

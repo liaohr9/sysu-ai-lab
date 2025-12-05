@@ -1,0 +1,195 @@
+A*:
+  manhattan:
+    task_1:
+      time: 0.015027761459350586
+      steps: 22
+    task_2:
+      time: 0.004404544830322266
+      steps: 15
+    task_3:
+      time: 362.0789866447449
+      steps: 49
+    task_4:
+      time: 689.7757596969604
+      steps: 48
+    task_5:
+      time: INF
+      steps: INF
+    task_6:
+      time: INF
+      steps: INF
+  euclidean:
+    task_1:
+      time: 0.005239009857177734
+      steps: 22
+    task_2:
+      time: 0.0
+      steps: 15
+    task_3:
+      time: 0.7759597301483154
+      steps: 57
+    task_4:
+      time: 4.474459648132324
+      steps: 54
+    task_5:
+      time: 3.2982373237609863
+      steps: 61
+    task_6:
+      time: 1.4214966297149658
+      steps: 70
+  linear_conflict_man_without_step:
+    task_1:
+      time: 0.03890681266784668
+      steps: 48
+    task_2:
+      time: 0.002005338668823242
+      steps: 15
+    task_3:
+      time: 0.05187368392944336
+      steps: 91
+    task_4:
+      time: 0.09411430358886719
+      steps: 82
+    task_5:
+      time: 0.13964223861694336
+      steps: 137
+    task_6:
+      time: 0.033444881439208984
+      steps: 108
+  linear_conflict_euc_without_step:
+    task_1:
+      time: 0.008835554122924805
+      steps: 22
+    task_2:
+      time: 0.0044977664947509766
+      steps: 15
+    task_3:
+      time: 1.5667624473571777
+      steps: 57
+    task_4:
+      time: 2.1285624504089355
+      steps: 56
+    task_5:
+      time: 0.7859563827514648
+      steps: 67
+    task_6:
+      time: 0.13565969467163086
+      steps: 74
+  linear_conflict_man_with_step:
+    task_1:
+      time: 0.03474140167236328
+      steps: 22
+    task_2:
+      time: 0.003541231155395508
+      steps: 15
+    task_3:
+      time: 154.89300203323364
+      steps: 49
+    task_4:
+      time: 307.9553837776184
+      steps: 48
+    task_5:
+      time: INF
+      steps: INF
+    task_6:
+      time: INF
+      steps: INF
+  linear_conflict_euc_with_step:
+    task_1:
+      time: 0.006083488464355469
+      steps: 22
+    task_2:
+      time: 0.0027561187744140625
+      steps: 15
+    task_3:
+      time: 0.684255838394165
+      steps: 57
+    task_4:
+      time: 1.1896052360534668
+      steps: 54
+    task_5:
+      time: 0.5763275623321533
+      steps: 61
+    task_6:
+      time: 0.1788027286529541
+      steps: 68
+
+IDA*:
+  manhattan:
+    task_1:
+      time: 0.016706228256225586
+      steps: 22
+    task_2:
+      time: 0.0020363330841064453
+      steps: 15
+    task_3:
+      time: 565.1394250392914
+      steps: 59
+    task_4:
+      time: 789.997784614563
+      steps: 78
+    task_5:
+      time: 4800.925350189209
+      steps: 65
+    task_6:
+      time: 8867.967835187912
+      steps: 72
+  euclidean:
+    task_1:
+      time: 0.0070343017578125
+      steps: 24
+    task_2:
+      time: 0.005353689193725586
+      steps: 15
+    task_3:
+      time: 0.5553767681121826
+      steps: 69
+    task_4:
+      time: 0.3664994239807129
+      steps: 58
+    task_5:
+      time: 3.071978807449341
+      steps: 69
+    task_6:
+      time: 0.1071929931640625
+      steps: 96
+  linear_conflict_man_with_step:
+    task1:
+      time: 0.020213603973388672
+      steps: 22
+    task2:
+      time: 0.003393411636352539
+      steps: 15
+    task3:
+      time: 501.451322555542
+      steps: 61
+    task4:
+      time: 46.50625133514404
+      steps: 52
+    task5:  
+      time: 219.97880148887634
+      steps: 59
+    task6:
+      time: 1130.2035808563232
+      steps: 66
+  linear_conflict_euc_with_step:
+    task_1:
+      time: 0.00503230094909668
+      steps: 24
+    task_2:
+      time: 0.005032062530517578
+      steps: 15
+    task_3:
+      time: 0.5141737461090088
+      steps: 69
+    task_4:
+      time: 0.3676149845123291
+      steps: 58
+    task_5:
+      time: 3.2170536518096924
+      steps: 69
+    task_6:
+      time: 0.10135889053344727
+      steps: 96
+
+

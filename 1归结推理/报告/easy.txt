@@ -1,0 +1,6 @@
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{img/}
+    \caption{实验室标志}
+    \label{fig:logo}
+\end{figure}
